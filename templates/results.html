@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Results | QuizMaster{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <h1>{{ quiz.title }} Results</h1>
+    <p>Leaderboard and recent attempts for this quiz.</p>
+</section>
+
+<section class="results-panel">
+    {% if attempts %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Score</th>
+                        <th>Completed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ attempt.full_name }}</td>
+                            <td>{{ attempt.score }}/{{ attempt.total_questions }}</td>
+                            <td>{{ attempt.completed_at.strftime('%d %b %Y %I:%M %p') }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty-state">No results available yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

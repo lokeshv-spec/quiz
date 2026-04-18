@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | QuizMaster{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <h1>{{ g.user.full_name }}'s Dashboard</h1>
+    <p>Pick a quiz and review your recent attempts.</p>
+</section>
+
+<section class="card-grid">
+    {% for quiz in quizzes %}
+        <article class="card">
+            <h3>{{ quiz.title }}</h3>
+            <p>{{ quiz.description }}</p>
+            <div class="meta-row">
+                <span>{{ quiz.question_count }} Questions</span>
+                <span>{{ quiz.time_limit_minutes }} Minutes</span>
+            </div>
+            <a class="btn btn-primary" href="{{ url_for('quiz', quiz_id=quiz.id) }}">Start Quiz</a>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="results-panel">
+    <div class="section-heading">
+        <h2>Recent Attempts</h2>
+    </div>
+    {% if attempts %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Quiz</th>
+                        <th>Score</th>
+                        <th>Completed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                        <tr>
+                            <td>{{ attempt.title }}</td>
+                            <td>{{ attempt.score }}</td>
+                            <td>{{ attempt.completed_at.strftime('%d %b %Y %I:%M %p') }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty-state">No attempts yet. Start your first quiz from the cards above.</p>
+    {% endif %}
+</section>
+{% endblock %}

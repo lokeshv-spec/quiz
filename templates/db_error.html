@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Database Connection Error | QuizMaster{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <p class="eyebrow">Database Required</p>
+        <h1>QuizMaster could not connect to MySQL.</h1>
+        <p class="hero-text">
+            The app is running, but the database connection failed. Update your MySQL credentials
+            and restart the server.
+        </p>
+
+        <div class="flash danger">
+            {{ error_message }}
+        </div>
+
+        <div class="db-help">
+            <h2>Current configuration</h2>
+            <p><strong>Host:</strong> {{ db_config.host }}</p>
+            <p><strong>Port:</strong> {{ db_config.port }}</p>
+            <p><strong>User:</strong> {{ db_config.user }}</p>
+            <p><strong>Database:</strong> {{ db_config.database }}</p>
+        </div>
+
+        <div class="db-help">
+            <h2>PowerShell example</h2>
+            <pre><code>$env:DB_HOST="localhost"
+$env:DB_PORT="3306"
+$env:DB_USER="root"
+$env:DB_PASSWORD="your_mysql_password"
+$env:DB_NAME="online_quiz"
+python app.py</code></pre>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Home | QuizMaster{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Online Quiz Platform</p>
+        <h1>Learn, compete, and track your progress.</h1>
+        <p class="hero-text">A Flask and MySQL powered quiz application with secure sessions, score tracking, and a clean frontend built with HTML, CSS, and JavaScript.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ url_for('register') }}">Create Account</a>
+            <a class="btn btn-secondary" href="{{ url_for('login') }}">Start Solving</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <h2>Top Scores</h2>
+        {% if top_scores %}
+            <ul class="score-list">
+                {% for score in top_scores %}
+                    <li>
+                        <strong>{{ score.full_name }}</strong>
+                        <span>{{ score.title }}</span>
+                        <em>{{ score.score }} pts</em>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No attempts yet. Be the first to take a quiz.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Available Quizzes</h2>
+        <p>Choose a topic and test yourself.</p>
+    </div>
+    <div class="card-grid">
+        {% for quiz in quizzes %}
+            <article class="card">
+                <h3>{{ quiz.title }}</h3>
+                <p>{{ quiz.description }}</p>
+                <div class="meta-row">
+                    <span>{{ quiz.question_count }} Questions</span>
+                    <span>{{ quiz.time_limit_minutes }} Minutes</span>
+                </div>
+                <a class="btn btn-primary" href="{{ url_for('quiz', quiz_id=quiz.id) }}">Take Quiz</a>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
